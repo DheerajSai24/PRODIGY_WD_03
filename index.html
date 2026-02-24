@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Tic-Tac-Toe Game - Prodigy InfoTech Web Development Task 03">
+    <meta name="author" content="Your Name">
+    <title>Tic-Tac-Toe Game | PRODIGY_WD_03</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Tic-Tac-Toe</h1>
+            <p class="subtitle">Challenge a Friend!</p>
+        </header>
+
+        <!-- Game Card -->
+        <div class="game-card">
+            <!-- Game Info -->
+            <div class="game-info">
+                <div class="player-display">
+                    <div class="player-box player-x" id="playerXBox">
+                        <div class="player-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="20" y1="20" x2="80" y2="80" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                                <line x1="80" y1="20" x2="20" y2="80" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="player-info">
+                            <span class="player-label">Player X</span>
+                            <span class="player-score" id="scoreX">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vs-divider">VS</div>
+                    
+                    <div class="player-box player-o" id="playerOBox">
+                        <div class="player-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="8" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="player-info">
+                            <span class="player-label">Player O</span>
+                            <span class="player-score" id="scoreO">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Turn Display -->
+                <div class="turn-display" id="turnDisplay">
+                    <span class="turn-text">Current Turn:</span>
+                    <span class="current-player" id="currentPlayer">
+                        <svg class="player-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="20" y1="20" x2="80" y2="80" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            <line x1="80" y1="20" x2="20" y2="80" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                        Player X
+                    </span>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-cell-index="0"></div>
+                <div class="cell" data-cell-index="1"></div>
+                <div class="cell" data-cell-index="2"></div>
+                <div class="cell" data-cell-index="3"></div>
+                <div class="cell" data-cell-index="4"></div>
+                <div class="cell" data-cell-index="5"></div>
+                <div class="cell" data-cell-index="6"></div>
+                <div class="cell" data-cell-index="7"></div>
+                <div class="cell" data-cell-index="8"></div>
+            </div>
+
+            <!-- Game Message -->
+            <div class="game-message" id="gameMessage"></div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="btn btn-reset" id="resetBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+                    </svg>
+                    Reset Game
+                </button>
+                <button class="btn btn-new-game" id="newGameBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="currentColor"/>
+                    </svg>
+                    New Game
+                </button>
+            </div>
+
+            <!-- Game Stats -->
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Games</span>
+                        <span class="stat-value" id="totalGames">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🤝</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Draws</span>
+                        <span class="stat-value" id="totalDraws">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Rules Section -->
+        <div class="rules-section">
+            <h3>How to Play</h3>
+            <ul class="rules-list">
+                <li>Players take turns placing their marks (X or O) on the grid</li>
+                <li>First player to get 3 marks in a row (horizontal, vertical, or diagonal) wins</li>
+                <li>If all 9 squares are filled and no player has won, it's a draw</li>
+                <li>Click "Reset Game" to clear the board and start over</li>
+                <li>Click "New Game" to reset the board and scores</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Created for Prodigy InfoTech Internship - Task WD_03</p>
+            <p class="footer-note">Classic Tic-Tac-Toe Game</p>
+        </footer>
+    </div>
+
+    <!-- Win Animation Overlay -->
+    <div class="win-overlay" id="winOverlay">
+        <div class="win-content">
+            <div class="win-icon" id="winIcon"></div>
+            <h2 class="win-title" id="winTitle"></h2>
+            <p class="win-subtitle" id="winSubtitle"></p>
+            <button class="btn btn-play-again" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
